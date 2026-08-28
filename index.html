@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Projeto DevOps</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background-color: #0f172a; color: #f8fafc; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+    .card { background-color: #1e293b; padding: 2.5rem; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); width: 100%; max-width: 480px; text-align: center; border: 1px solid #334155; }
+    h1 { font-size: 1.5rem; margin-bottom: 0.5rem; color: #38bdf8; }
+    p { color: #94a3b8; font-size: 0.95rem; margin-bottom: 1.5rem; }
+    input { width: 100%; padding: 0.75rem; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #fff; margin-bottom: 1rem; font-size: 0.9rem; }
+    button { width: 100%; padding: 0.75rem; border-radius: 6px; border: none; background: #0284c7; color: white; font-weight: bold; cursor: pointer; transition: 0.2s; }
+    button:hover { background: #0369a1; }
+    #result { margin-top: 1.5rem; padding: 1rem; border-radius: 6px; background: #0f172a; border: 1px solid #334155; text-align: left; font-family: monospace; font-size: 0.85rem; color: #4ade80; min-height: 60px; word-break: break-all; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Meu App Fullstack</h1>
+    <p>Vercel (Frontend) + Render (Backend) + Aiven (PostgreSQL)</p>
+    
+    <input type="text" id="apiUrl" placeholder="Cole a URL da sua API do Render aqui">
+    <button onclick="testarConexao()">Testar Conexão com Backend</button>
+
+    <div id="result">// O resultado da resposta da API aparecerá aqui...</div>
+  </div>
+
+  <script>
+    async function testarConexao() {
+      const urlInput = document.getElementById('apiUrl').value.trim();
+      const resultDiv = document.getElementById('result');
+      
+      if (!urlInput) {
+        resultDiv.style.color = '#f87171';
+        resultDiv.innerText = 'Por favor, cole a URL do Render no campo acima.';
+        return;
+      }
+
+      resultDiv.style.color = '#facc15';
+      resultDiv.innerText = 'Conectando ao servidor...';
+
+      try {
+        const response = await fetch(urlInput);
+        const data = await response.json().catch(() => null) || await response.text();
+        
+        resultDiv.style.color = '#4ade80';
+        resultDiv.innerText = typeof data === 'object' ? JSON.stringify(data, null, 2) : data;
+      } catch (error) {
+        resultDiv.style.color = '#f87171';
+        resultDiv.innerText = 'Erro de conexão:\n' + error.message;
+      }
+    }
+  </script>
+</body>
+</html>
